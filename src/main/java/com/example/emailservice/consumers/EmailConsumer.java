@@ -39,10 +39,10 @@ public class EmailConsumer {
             Authenticator auth = new Authenticator() {
                 //override the getPasswordAuthentication method
                 protected PasswordAuthentication getPasswordAuthentication() {
-                    return new PasswordAuthentication(emailDto.getFrom(), "");
+                    return new PasswordAuthentication(emailDto.getFrom(), ""); // add pass separately
                 }
             };
-            Session session = Session.getInstance(props, auth);
+            Session session = Session.getInstance(props, auth); // establish email session
 
             EmailUtil.sendEmail(session, emailDto.getTo(), emailDto.getSubject(), emailDto.getBody());
 
